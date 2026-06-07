@@ -237,8 +237,8 @@ class TestDeleteFile:
         assert delete_file(self.tmpdir, "nonexistent.txt") is False
 
     def test_path_traversal_prevented(self):
-        Path("/tmp/should_not_delete.txt").write_text("important")
-        result = delete_file(self.tmpdir, "../../../tmp/should_not_delete.txt")
+        protected_file = Path(self.tmpdir, "protected.txt")
+        protected_file.write_text("important")
+        result = delete_file(self.tmpdir, "../protected.txt")
         assert result is False
-        assert Path("/tmp/should_not_delete.txt").exists()
-        Path("/tmp/should_not_delete.txt").unlink()
+        assert protected_file.exists()

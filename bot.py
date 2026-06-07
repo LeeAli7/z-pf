@@ -13,6 +13,7 @@ from handlers.vibe import router as vibe_router
 from handlers.multimodal import router as multimodal_router
 from handlers.chat import router as chat_router
 from handlers.group_chat import router as group_chat_router
+from webapp_integration import setup_webapp
 from services.crypto import init_crypto
 
 logging.basicConfig(
@@ -48,6 +49,8 @@ async def main():
     dp.include_router(multimodal_router)
     dp.include_router(chat_router)
     dp.include_router(group_chat_router)
+
+    setup_webapp(dp)
 
     logger.info("Запуск бота...")
 
